@@ -1,0 +1,77 @@
+# MISP Configuration
+# File cấu hình cho MISP integration
+
+# Malware families list
+# ✅ Có thể mở rộng và update dễ dàng
+# 💡 Gợi ý nâng cấp: Có thể tích hợp MISP Galaxy (malware-family) sau
+malware_families:
+  # Ransomware
+  - "ryuk"
+  - "wannacry"
+  - "notpetya"
+  - "lockbit"
+  - "revil"
+  - "blackmatter"
+  - "conti"
+  - "cryptolocker"
+  - "teslacrypt"
+  - "locky"
+  - "cerber"
+  - "spora"
+  - "petya"
+  - "badrabbit"
+  
+  # Banking Trojans
+  - "emotet"
+  - "trickbot"
+  - "qakbot"
+  - "icedid"
+  - "zeus"
+  - "spyeye"
+  - "citadel"
+  - "dridex"
+  - "ursnif"
+  - "gozi"
+  - "tinba"
+  - "ramnit"
+  - "shylock"
+  - "zeus-p2p"
+  - "gameover-zeus"
+  
+  # Botnets & DDoS
+  - "mirai"
+  
+  # C2 Frameworks
+  - "cobaltstrike"
+  - "metasploit"
+  - "empire"
+  - "powershell-empire"
+  
+  # APT Groups (có thể overlap với threat actors)
+  - "lazarus"
+  - "apt28"
+  - "apt29"
+  - "apt1"
+  - "apt10"
+  - "fancy-bear"
+  - "cozy-bear"
+  - "sandworm"
+  - "equation-group"
+  - "turla"
+  - "duqu"
+  - "stuxnet"
+  - "flame"
+  - "havex"
+  - "darkhotel"
+
+# Threat type priority (optional - nếu muốn override default)
+# Số nhỏ hơn = ưu tiên cao hơn
+# threat_type_priority:
+#   brute-force: 1
+#   exploit: 2
+#   phishing: 3
+#   c2: 4
+#   spam: 5
+#   malware: 6
+#   scanning: 7
+#   unknown: 99

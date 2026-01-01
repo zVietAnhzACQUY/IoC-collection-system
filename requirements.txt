@@ -1,0 +1,42 @@
+# ============================================
+# IoC Collection Engine - Requirements
+# ============================================
+
+# Core Dependencies
+python-dotenv>=1.0.0          # Environment variable management
+pydantic>=2.0.0               # Data validation and settings management
+PyYAML>=6.0.0                 # YAML configuration file parsing
+
+# HTTP & Async Requests
+httpx>=0.25.0                 # Async HTTP client for API requests
+tenacity>=8.2.0               # Retry logic for API calls with exponential backoff
+
+# Database
+psycopg2-binary>=2.9.0        # PostgreSQL adapter for Python
+sqlalchemy>=2.0.0             # SQL toolkit and ORM for database operations
+
+# MISP Integration
+pymisp>=2.4.0                 # Python library for MISP (Malware Information Sharing Platform)
+urllib3>=2.0.0                # HTTP library (dependency for pymisp)
+
+# Logging & Utilities
+loguru>=0.7.0                 # Advanced logging library
+validators>=0.22.0            # Data validation utilities (URL, email, etc.)
+tldextract>=5.0.0             # Extract TLD from domain names
+
+# Scheduler (Removed - not used, use cron/systemd instead)
+# schedule>=1.2.0             # Job scheduling library (removed - not used)
+
+# ============================================
+# Optional Dependencies (for development/analysis)
+# ============================================
+
+# Data Processing & Analysis (Optional)
+pandas>=2.0.0                 # Data manipulation and analysis
+numpy>=1.24.0                 # Numerical computing
+scikit-learn>=1.3.0          # Machine learning utilities
+
+# Notebook & Visualization (Optional - for development)
+jupyter>=1.0.0                # Jupyter notebook for interactive development
+matplotlib>=3.7.0             # Plotting library
+seaborn>=0.12.0               # Statistical data visualization

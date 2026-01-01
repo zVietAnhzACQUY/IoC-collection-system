@@ -1,0 +1,71 @@
+# Threat type labeling rules for IOCs
+# Priority order: enrichment -> source -> tags -> description
+
+# Thresholds for analysis tools
+thresholds:
+  vt_malicious_count: 10  # Number of VirusTotal engines detecting malicious to consider as malware
+  abuse_confidence_high: 80  # AbuseIPDB confidence >= 80 → MALWARE
+  abuse_confidence_medium: 25  # AbuseIPDB confidence >= 25 → SCANNING
+
+# Mapping AbuseIPDB categories sang ThreatType
+abuseipdb_categories:
+  18: BRUTE_FORCE  # SSH brute-force
+  22: BRUTE_FORCE  # SSH attacks
+  11: EXPLOIT  # Web application exploit
+  15: EXPLOIT  # DDoS
+  4: SPAM  # Spam
+  3: SPAM  # Fraud Orders
+
+# Default source mapping (fallback when no enrichment data)
+source_defaults:
+  urlhaus: MALWARE
+  malwarebazaar: MALWARE
+  abuseipdb: MALWARE
+  phishtank: PHISHING
+
+# Keywords in tags for classification
+tag_keywords:
+  phishing:
+    - "phishing"
+    - "phish"
+  
+  malware:
+    - "malware"
+    - "trojan"
+    - "virus"
+    - "ransomware"
+  
+  c2:
+    - "c2"
+    - "command"
+    - "control"
+    - "botnet"
+  
+  spam:
+    - "spam"
+    - "spammer"
+
+# Keywords in description for classification
+description_keywords:
+  phishing:
+    - "phishing"
+    - "fake"
+    - "credential"
+  
+  malware:
+    - "malware"
+    - "trojan"
+    - "virus"
+    - "infected"
+
+# VirusTotal tags mapping
+virustotal_tags:
+  phishing:
+    - "phishing"
+    - "credential"
+    - "brand-abuse"
+  
+  c2:
+    - "c2"
+    - "command-and-control"
+    - "beacon"

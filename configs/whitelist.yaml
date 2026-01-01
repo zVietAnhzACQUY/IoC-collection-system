@@ -1,0 +1,199 @@
+# Whitelist - Danh sách IoC hợp pháp (sẽ bị lọc bỏ để giảm false positive)
+# Các IoC trong danh sách này sẽ bị loại bỏ trong quá trình xử lý
+# Chỉ giữ lại các IoC KHÔNG trong whitelist (tức là các IoC đáng nghi)
+
+ips:
+  # Exact IP addresses - Public DNS servers
+  - "8.8.8.8"              # Google Public DNS
+  - "8.8.4.4"              # Google Public DNS
+  - "1.1.1.1"              # Cloudflare DNS
+  - "1.0.0.1"              # Cloudflare DNS
+  - "208.67.222.222"       # OpenDNS
+  - "208.67.220.220"       # OpenDNS
+  - "9.9.9.9"              # Quad9 DNS
+  - "149.112.112.112"      # Quad9 DNS
+  
+  # CIDR ranges (hỗ trợ cả IPv4 và IPv6)
+  - "8.8.8.0/24"           # Google DNS range
+  - "8.8.4.0/24"           # Google DNS range
+  - "1.1.1.0/24"           # Cloudflare DNS range
+  - "1.0.0.0/24"           # Cloudflare DNS range
+  - "2001:4860:4860::/48"  # Google IPv6
+  - "2606:4700:4700::/48"  # Cloudflare IPv6
+
+domains:
+  # Exact domain matches (cũng match subdomains tự động)
+  - "google.com"           # Match google.com và *.google.com
+  - "cloudflare.com"       # Cloudflare services
+  - "microsoft.com"        # Microsoft services
+  - "amazonaws.com"        # AWS services
+  - "azure.com"            # Microsoft Azure
+  - "github.com"           # GitHub
+  - "github.io"            # GitHub Pages
+  - "googleapis.com"       # Google APIs
+  - "gstatic.com"          # Google Static Content
+  - "googleusercontent.com" # Google User Content
+  - "microsoftonline.com"  # Microsoft Online Services
+  - "office.com"           # Microsoft Office
+  - "office365.com"        # Microsoft Office 365
+  - "live.com"             # Microsoft Live
+  - "outlook.com"          # Microsoft Outlook
+  - "hotmail.com"          # Microsoft Hotmail
+  - "gmail.com"            # Google Mail
+  - "youtube.com"          # YouTube
+  - "facebook.com"         # Facebook
+  - "twitter.com"          # Twitter/X
+  - "linkedin.com"         # LinkedIn
+  - "apple.com"            # Apple
+  - "icloud.com"           # iCloud
+  - "adobe.com"            # Adobe
+  - "oracle.com"           # Oracle
+  - "salesforce.com"       # Salesforce
+  - "dropbox.com"          # Dropbox
+  - "box.com"              # Box
+  - "slack.com"            # Slack
+  - "zoom.us"              # Zoom
+  - "okta.com"             # Okta
+  - "auth0.com"            # Auth0
+  - "verisign.com"         # Verisign
+  - "digicert.com"         # DigiCert
+  - "letsencrypt.org"      # Let's Encrypt
+  - "cloudflare.net"       # Cloudflare
+  - "fastly.com"           # Fastly CDN
+  - "akamai.com"           # Akamai CDN
+  - "cdnjs.com"            # CDNJS
+  - "jsdelivr.com"         # jsDelivr CDN
+  - "unpkg.com"            # unpkg CDN
+  - "npmjs.com"            # npm
+  - "pypi.org"             # PyPI
+  - "docker.com"           # Docker
+  - "docker.io"            # Docker Hub
+  - "kubernetes.io"        # Kubernetes
+  - "redhat.com"           # Red Hat
+  - "ubuntu.com"           # Ubuntu
+  - "debian.org"           # Debian
+  - "centos.org"           # CentOS
+  - "fedora.org"           # Fedora
+  - "opensuse.org"         # openSUSE
+  - "archlinux.org"        # Arch Linux
+  - "gentoo.org"           # Gentoo
+  - "freebsd.org"          # FreeBSD
+  - "netbsd.org"           # NetBSD
+  - "openbsd.org"          # OpenBSD
+  - "apache.org"           # Apache Software Foundation
+  - "nginx.org"            # Nginx
+  - "nodejs.org"           # Node.js
+  - "python.org"           # Python
+  - "php.net"              # PHP
+  - "ruby-lang.org"        # Ruby
+  - "golang.org"           # Go
+  - "rust-lang.org"        # Rust
+  - "mozilla.org"          # Mozilla
+  - "mozilla.com"          # Mozilla Corporation
+  - "firefox.com"          # Firefox
+  - "chrome.com"           # Chrome
+  - "chromium.org"         # Chromium
+  - "webkit.org"           # WebKit
+  - "w3.org"               # W3C
+  - "ietf.org"             # IETF
+  - "iana.org"             # IANA
+  - "icann.org"            # ICANN
+  - "ripe.net"             # RIPE NCC
+  - "arin.net"             # ARIN
+  - "apnic.net"            # APNIC
+  - "lacnic.net"           # LACNIC
+  - "afrinic.net"          # AFRINIC
+  
+  # Regex patterns (bắt đầu và kết thúc với /)
+  - "/.*\.gov\.vn$/"       # Tất cả domain .gov.vn (Vietnam government)
+  - "/.*\.gov\.us$/"       # Tất cả domain .gov.us (US government)
+  - "/.*\.gov\.uk$/"       # Tất cả domain .gov.uk (UK government)
+  - "/.*\.gov\.au$/"       # Tất cả domain .gov.au (Australia government)
+  - "/.*\.gov\.ca$/"       # Tất cả domain .gov.ca (Canada government)
+  - "/^.*\.microsoft\.com$/"  # Tất cả subdomain của microsoft.com
+  - "/^.*\.google\.com$/"  # Tất cả subdomain của google.com
+  - "/^.*\.googleapis\.com$/"  # Tất cả subdomain của googleapis.com
+  - "/^.*\.cloudflare\.com$/"  # Tất cả subdomain của cloudflare.com
+  - "/^.*\.amazonaws\.com$/"  # Tất cả subdomain của amazonaws.com
+  - "/^.*\.azure\.com$/"   # Tất cả subdomain của azure.com
+  - "/^.*\.github\.com$/"   # Tất cả subdomain của github.com
+  - "/^.*\.github\.io$/"   # Tất cả subdomain của github.io
+  - "/^.*\.microsoftonline\.com$/"  # Tất cả subdomain của microsoftonline.com
+  - "/^.*\.office\.com$/"  # Tất cả subdomain của office.com
+  - "/^.*\.office365\.com$/"  # Tất cả subdomain của office365.com
+  - "/^.*\.live\.com$/"    # Tất cả subdomain của live.com
+  - "/^.*\.outlook\.com$/"  # Tất cả subdomain của outlook.com
+  - "/^.*\.hotmail\.com$/"  # Tất cả subdomain của hotmail.com
+  - "/^.*\.gmail\.com$/"   # Tất cả subdomain của gmail.com
+  - "/^.*\.youtube\.com$/"  # Tất cả subdomain của youtube.com
+  - "/^.*\.facebook\.com$/"  # Tất cả subdomain của facebook.com
+  - "/^.*\.twitter\.com$/"  # Tất cả subdomain của twitter.com
+  - "/^.*\.linkedin\.com$/"  # Tất cả subdomain của linkedin.com
+  - "/^.*\.apple\.com$/"   # Tất cả subdomain của apple.com
+  - "/^.*\.icloud\.com$/"  # Tất cả subdomain của icloud.com
+  - "/^.*\.adobe\.com$/"   # Tất cả subdomain của adobe.com
+  - "/^.*\.oracle\.com$/"  # Tất cả subdomain của oracle.com
+  - "/^.*\.salesforce\.com$/"  # Tất cả subdomain của salesforce.com
+  - "/^.*\.dropbox\.com$/"  # Tất cả subdomain của dropbox.com
+  - "/^.*\.box\.com$/"     # Tất cả subdomain của box.com
+  - "/^.*\.slack\.com$/"   # Tất cả subdomain của slack.com
+  - "/^.*\.zoom\.us$/"     # Tất cả subdomain của zoom.us
+  - "/^.*\.okta\.com$/"    # Tất cả subdomain của okta.com
+  - "/^.*\.auth0\.com$/"   # Tất cả subdomain của auth0.com
+  - "/^.*\.verisign\.com$/"  # Tất cả subdomain của verisign.com
+  - "/^.*\.digicert\.com$/"  # Tất cả subdomain của digicert.com
+  - "/^.*\.letsencrypt\.org$/"  # Tất cả subdomain của letsencrypt.org
+  - "/^.*\.cloudflare\.net$/"  # Tất cả subdomain của cloudflare.net
+  - "/^.*\.fastly\.com$/"  # Tất cả subdomain của fastly.com
+  - "/^.*\.akamai\.com$/"  # Tất cả subdomain của akamai.com
+  - "/^.*\.cdnjs\.com$/"   # Tất cả subdomain của cdnjs.com
+  - "/^.*\.jsdelivr\.com$/"  # Tất cả subdomain của jsdelivr.com
+  - "/^.*\.unpkg\.com$/"   # Tất cả subdomain của unpkg.com
+  - "/^.*\.npmjs\.com$/"   # Tất cả subdomain của npmjs.com
+  - "/^.*\.pypi\.org$/"    # Tất cả subdomain của pypi.org
+  - "/^.*\.docker\.com$/"  # Tất cả subdomain của docker.com
+  - "/^.*\.docker\.io$/"   # Tất cả subdomain của docker.io
+  - "/^.*\.kubernetes\.io$/"  # Tất cả subdomain của kubernetes.io
+  - "/^.*\.redhat\.com$/"  # Tất cả subdomain của redhat.com
+  - "/^.*\.ubuntu\.com$/"  # Tất cả subdomain của ubuntu.com
+  - "/^.*\.debian\.org$/"  # Tất cả subdomain của debian.org
+  - "/^.*\.centos\.org$/"  # Tất cả subdomain của centos.org
+  - "/^.*\.fedora\.org$/"  # Tất cả subdomain của fedora.org
+  - "/^.*\.opensuse\.org$/"  # Tất cả subdomain của opensuse.org
+  - "/^.*\.archlinux\.org$/"  # Tất cả subdomain của archlinux.org
+  - "/^.*\.gentoo\.org$/"  # Tất cả subdomain của gentoo.org
+  - "/^.*\.freebsd\.org$/"  # Tất cả subdomain của freebsd.org
+  - "/^.*\.netbsd\.org$/"  # Tất cả subdomain của netbsd.org
+  - "/^.*\.openbsd\.org$/"  # Tất cả subdomain của openbsd.org
+  - "/^.*\.apache\.org$/"  # Tất cả subdomain của apache.org
+  - "/^.*\.nginx\.org$/"   # Tất cả subdomain của nginx.org
+  - "/^.*\.nodejs\.org$/"  # Tất cả subdomain của nodejs.org
+  - "/^.*\.python\.org$/"  # Tất cả subdomain của python.org
+  - "/^.*\.php\.net$/"     # Tất cả subdomain của php.net
+  - "/^.*\.ruby-lang\.org$/"  # Tất cả subdomain của ruby-lang.org
+  - "/^.*\.golang\.org$/"  # Tất cả subdomain của golang.org
+  - "/^.*\.rust-lang\.org$/"  # Tất cả subdomain của rust-lang.org
+  - "/^.*\.mozilla\.org$/"  # Tất cả subdomain của mozilla.org
+  - "/^.*\.mozilla\.com$/"  # Tất cả subdomain của mozilla.com
+  - "/^.*\.firefox\.com$/"  # Tất cả subdomain của firefox.com
+  - "/^.*\.chrome\.com$/"  # Tất cả subdomain của chrome.com
+  - "/^.*\.chromium\.org$/"  # Tất cả subdomain của chromium.org
+  - "/^.*\.webkit\.org$/"  # Tất cả subdomain của webkit.org
+  - "/^.*\.w3\.org$/"      # Tất cả subdomain của w3.org
+  - "/^.*\.ietf\.org$/"    # Tất cả subdomain của ietf.org
+  - "/^.*\.iana\.org$/"    # Tất cả subdomain của iana.org
+  - "/^.*\.icann\.org$/"   # Tất cả subdomain của icann.org
+  - "/^.*\.ripe\.net$/"    # Tất cả subdomain của ripe.net
+  - "/^.*\.arin\.net$/"    # Tất cả subdomain của arin.net
+  - "/^.*\.apnic\.net$/"   # Tất cả subdomain của apnic.net
+  - "/^.*\.lacnic\.net$/"  # Tất cả subdomain của lacnic.net
+  - "/^.*\.afrinic\.net$/"  # Tất cả subdomain của afrinic.net
+  
+  # Regex patterns không có delimiter (auto-detect nếu có regex characters)
+  # - ".*\\.example\\.org$"  # Sẽ được detect như regex
+
+hashes:
+  # Exact hash matches (MD5, SHA1, SHA256)
+  # Thêm các hash của file hợp pháp nếu cần
+  # - "abc123..."
+

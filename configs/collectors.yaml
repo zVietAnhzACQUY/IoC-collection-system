@@ -1,0 +1,37 @@
+# Cấu hình các nguồn thu thập IoC
+collectors:
+  abuseipdb:
+    enabled: true  # Đã mở lại
+    api_key: ""  # Được load từ .env
+    base_url: "https://api.abuseipdb.com/api/v2"
+    rate_limit: 1000  # Requests per day
+    min_delay: 0.5  # seconds between requests
+    
+  alienvault_otx:
+    enabled: true
+    api_key: ""  # Được load từ .env
+    base_url: "https://otx.alienvault.com/api/v1"
+    rate_limit: 10000  # Requests per day
+    min_delay: 0.2
+    
+  urlhaus:
+    enabled: true
+    api_key: null
+    base_url: "https://urlhaus-api.abuse.ch/v1"
+    rate_limit: 10000
+    min_delay: 0.5
+    
+  malwarebazaar:
+    enabled: true
+    api_key: null
+    base_url: "https://mb-api.abuse.ch/api/v1"
+    rate_limit: 5000
+    min_delay: 1.0
+
+# Cấu hình chung
+settings:
+  max_items_per_collector: 1000  # Giới hạn số lượng IoC mỗi lần thu thập
+  timeout: 30
+  max_retries: 3
+  parallel_collection: true  # Thu thập song song từ nhiều nguồn
+

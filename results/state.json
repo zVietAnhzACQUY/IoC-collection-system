@@ -1,0 +1,17 @@
+{
+  "last_collection": "2025-12-31T16:57:20.707383",
+  "last_collection_per_source": {
+    "abuseipdb": "2025-12-31T16:57:20.699931",
+    "alienvault_otx": "2025-12-31T15:16:20.272115",
+    "malwarebazaar": "2025-12-31T16:57:20.700505",
+    "urlhaus": "2025-12-31T16:57:20.701178"
+  },
+  "total_collections": 41,
+  "total_iocs_collected": 44182,
+  "last_error": {
+    "message": "StateManager.update_collection() got an unexpected keyword argument 'successful'",
+    "timestamp": "2025-12-29T01:59:12.429523"
+  },
+  "last_successful_run": "2025-12-31T16:57:20.707383",
+  "last_attempt": "2025-12-31T16:57:20.707383"
+}
